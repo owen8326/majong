@@ -1,12 +1,11 @@
 """資料層（唯讀）：從原本的 Google Sheet 讀取 戰績 / 東錢場地費紀錄 / 參賽者名單 / 歷屆排名。
 LINE 登記、頭像更新仍由 Apps Script 負責寫入。
 """
-import os
-import json
-
 import gspread
 import pandas as pd
 from google.oauth2.service_account import Credentials
+
+from private_config import SERVICE_ACCOUNT, SHEET_ID
 
 # ---------------- 賽季設定（每季只要改這裡） ----------------
 SEASON = "S4"
@@ -23,22 +22,11 @@ SCOPES = ["https://www.googleapis.com/auth/spreadsheets.readonly"]
 
 # ---------------- 連線 ----------------
 def _secret(key, default=None):
-    v = os.environ.get(key)
-    if v:
-        return v
-    try:
-        import streamlit as st
-        return st.secrets[key]
-    except Exception:
-        return default
+    return SHEET_ID if key == "SHEET_ID" else default
 
 
 def _creds_info():
-    raw = os.environ.get("GCP_SERVICE_ACCOUNT_JSON")
-    if raw:
-        return json.loads(raw)
-    import streamlit as st
-    return dict(st.secrets["gcp_service_account"])
+    return SERVICE_ACCOUNT
 
 
 _client = None

@@ -1,5 +1,5 @@
 # ⚠️ 這個檔案含私密金鑰：repo 必須是 private，且不要公開或轉貼。
-SHEET_ID = "請填入你的試算表ID"  # 試算表網址 /d/ 與 /edit 之間那一長串
+SHEET_ID = "1SdeUG4PO3ax5aCVY7dnaG1Ytwuh1_A-PQLIepdyrEGg"  # 試算表網址 /d/ 與 /edit 之間那一長串
 
 SERVICE_ACCOUNT = {
     "type": "service_account",
